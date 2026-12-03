@@ -1,0 +1,51 @@
+Command executed from the package directory (local paths omitted):
+PG_BIN=<PostgreSQL 16 bin> PYTHONDONTWRITEBYTECODE=1 python run_tests.py verify_pgvector.py --junitxml=<temporary reports>/results-with-vector.xml
+
+postgres (PostgreSQL) 16.2
+No new upgrade operations detected.
+No new upgrade operations detected.
+Migration upgrade/check/downgrade/re-upgrade/check passed
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- <local Python 3.12 virtualenv>
+rootdir: <package directory>
+collecting ... collected 19 items
+
+test_freshness.py::test_policy_active_until_next_day_in_official_tables 2026-12-03T23:59:59+08:00 active -> 2026-12-04T00:00:00+08:00 offline; non-policy stays active
+PASSED
+test_freshness.py::test_online_keyword_vector_source_and_answer_follow_policy[before-worker-exclude] policy/review states=('active', 'active'); exclude rank=[13], expired=[False], prefix=False
+PASSED
+test_freshness.py::test_online_keyword_vector_source_and_answer_follow_policy[before-worker-label] policy/review states=('active', 'active'); label rank=[12, 13], expired=[True, False], prefix=True
+PASSED
+test_freshness.py::test_online_keyword_vector_source_and_answer_follow_policy[after-worker-exclude] policy/review states=('offline', 'review_overdue'); exclude rank=[13], expired=[False], prefix=False
+PASSED
+test_freshness.py::test_online_keyword_vector_source_and_answer_follow_policy[after-worker-label] policy/review states=('offline', 'review_overdue'); label rank=[12, 13], expired=[True, False], prefix=True
+PASSED
+test_freshness.py::test_already_review_overdue_and_effective_review_reset PASSED
+test_freshness.py::test_member_scope_and_shared_scope_cannot_bypass_visibility PASSED
+test_freshness.py::test_member_space_permission_must_reference_the_document_space PASSED
+test_freshness.py::test_forbidden_or_missing_citation_refuses_host_response PASSED
+test_freshness.py::test_refused_host_response_discards_answer_and_preserves_metadata PASSED
+test_freshness.py::test_label_warns_when_overdue_context_was_used_even_if_only_fresh_citation_remains PASSED
+test_freshness.py::test_same_day_worker_replay_has_two_notifications_then_none_including_shared_document same day transitions 2/0, sends 2/0; shared site NULL owner acknowledged
+PASSED
+test_freshness.py::test_second_notice_failure_preserves_first_ack_and_retry_uses_same_key selective failure: first ACK persisted, second retried with the identical event key
+PASSED
+test_freshness.py::test_an_unsent_first_notice_does_not_block_second PASSED
+test_freshness.py::test_competing_session_cannot_process_during_outbox_send concurrent worker yielded at PG session lock; first kept lease during relay
+PASSED
+test_freshness.py::test_lost_lease_session_cannot_send_following_events terminated owning backend; old had only in-flight send; new replay dedup used same event ID
+PASSED
+test_freshness.py::test_worker_actual_cli_twice_and_invalid_mode_writes_nothing invalid mode or unknown category leaves DB untouched; CLI stdout first 2 notices and second 0
+PASSED
+test_freshness.py::test_category_code_and_expired_policy_upgrade_are_scoped PASSED
+verify_pgvector.py::test_native_pgvector_uses_freshness_and_visibility_before_top_k pgvector 0.8.1: native cosine distance (<=>)
+2026-12-03T23:59:59+08:00 exclude: synthetic documents [11, 12], expired=[False, False]
+2026-12-04T00:00:00+08:00 exclude: synthetic documents [13], expired=[False]
+2026-12-04T00:00:00+08:00 label: synthetic documents [12, 13], expired=[True, False]
+Worker states: offline, review_overdue
+2026-12-04T00:00:00+08:00 exclude: synthetic documents [13], expired=[False]
+2026-12-04T00:00:00+08:00 label: synthetic documents [12, 13], expired=[True, False]
+PASSED
+
+- generated xml file: <temporary reports>/results-with-vector.xml -
+============================== 19 passed in 1.02s ==============================
