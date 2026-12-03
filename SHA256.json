@@ -1,0 +1,18 @@
+{
+  "README.md": "6ad16f55c4b3c3a5bdcc6b9c87fb0495409e15aef9fd98cac121122dde7e4eaf",
+  "alembic.ini": "e7955a0ffb9c32a9c5067d7885ee9197328f17a4a12fb4a5bb556c2b85763aa2",
+  "evidence/pg16-acceptance.txt": "136cf122950b456d6c62c520d4cc8783b2dd651b011088182a8accaf6f7026c5",
+  "evidence/test-results.xml": "81b82e00530a94a0f9cc653e2ea8527ea4063febd0acae4a44412f310cfceafa",
+  "fixture_knowledge.py": "75b3570129be829d2c519f8e15962b3b4c7fbbf7343339d579c2ece7275e41ae",
+  "freshness.py": "4e13e20534ebd01171acb5564bf41ecdef5ec41064fd6f677e6ae52ebec4aec8",
+  "freshness_schema.py": "855a72c94b7bfe1513d0b0707acf984561aea72ce08ecfc63d87b0297c914733",
+  "migrations/env.py": "a3764f01214b30ce4e690b7a8a6ffbf0056e743456ffc2ce217bf2d191e9995c",
+  "migrations/versions/kb1945_freshness.py": "b68c55c3e76ba310a751423844e821f10a7777baf42d982b8ba4477e2bd81abf",
+  "notification_stub.py": "150c7024949928551d54b2d2514ed047896e112556b320847f759ad3b1e031d7",
+  "requirements.txt": "e9357c5694603c1a0740dea59faa8d5d6d7376bcc330f387b8f0772ccdadf1af",
+  "retrieval.py": "f477388415b2bd173dd0af55e2ed933d617d456a2be1d5a854299cd5030177f4",
+  "run_tests.py": "4ff941359014ced47ac70df1c06296fa2073964e2c87f0730be28944854f4745",
+  "test_freshness.py": "ce90e3eb9f2d9da18d9c3c5c9af6a506cf5a49128b63ffd29c3299ab2874c359",
+  "verify_pgvector.py": "9f93b15448c823698cfbd3e79506e5ed1b787329f5e8028933fb60e8f4921cc7",
+  "worker.py": "29b61313ca6ab0ea963fbf5ed2313e43d1aabd631bb386f2cf027df8a9bf3665"
+}
